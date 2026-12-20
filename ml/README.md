@@ -20,10 +20,10 @@ pip install pandas scikit-learn matplotlib openpyxl
 
 ```bash
 cd ml
-python isolation_forest_3axis.py   # reads ../data/dataset1.xlsx by default
+python isolation_forest_3axis.py   # reads ../data/dataset1.xlsx
 ```
 
-> Update the `pd.read_excel(...)` path inside each script to point at the file in `../data/`.
+Each script reads its input from `../data/`, relative to the script's own folder.
 
 ## Data
 
@@ -37,7 +37,7 @@ See `../data/` for labelled event recordings. Each `.xlsx` has columns:
 
 | Param | Value | Why |
 |-------|-------|-----|
-| `n_estimators` | 100 | Stable tree-count; runs in <1s on Pi-class hardware |
+| `n_estimators` | 100 | scikit-learn default |
 | `contamination` | 0.04 – 0.05 | Crashes are rare events |
 | `random_state` | unset | Re-run for sensitivity check |
 

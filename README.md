@@ -1,6 +1,6 @@
 # IoT Crash Detection & Emergency Response System
 
-> **Award-winning Final-Year Project** — Real-time vehicle crash detection on edge hardware with automatic GPS emergency SMS alerts and an Isolation Forest anomaly classifier to suppress false positives.
+> **Best Final-Year Project (BE, 2024), team project** — Real-time vehicle crash detection on an Arduino with automatic GPS emergency SMS alerts. Crash thresholds were set from offline Isolation Forest analysis of recorded accelerometer data.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Platform](https://img.shields.io/badge/platform-Arduino-blue)
@@ -11,15 +11,16 @@
 
 ## Overview
 
-A low-cost embedded system that detects vehicle accidents in real time using an ADXL345 3-axis accelerometer, classifies events using an Isolation Forest anomaly-detection model, and automatically sends the vehicle's GPS location to a configured emergency contact via SMS over the SIM800C GSM module.
+A low-cost embedded system that detects vehicle accidents in real time using an ADXL345 3-axis accelerometer and fixed per-axis thresholds, and automatically sends the vehicle's GPS location to a configured emergency contact via SMS over the SIM800C GSM module.
 
-**Final-Year project at Gogte Institute of Technology, Belagavi (2024)** — awarded **Best Final-Year Project**.
+**Team final-year project at KLS Gogte Institute of Technology, Belagavi (2023–2024)**, awarded **Best Final-Year Project**. The thresholds used by the firmware were chosen by running an Isolation Forest over accelerometer recordings of simulated events and looking at where the anomalies fell. The Isolation Forest runs offline in Python; it does not run on the device.
 
 ## Key features
 
-- Threshold + ML hybrid detection: hard accel thresholds gate the buzzer, Isolation Forest filters anomalies offline to characterise crash vs non-crash events
+- Threshold-based detection on the device: if any axis leaves its range, the buzzer sounds and an SMS is sent
+- Offline Isolation Forest analysis of recorded data, used to choose those thresholds
 - Real-time SMS over GSM with GPS coordinates
-- Multi-class event characterisation: crash, freefall, tumbling, side-push, explosion, obstacles, normal motion
+- Recordings of several simulated events: crash, freefall, tumbling, side push, explosion, obstacles, normal motion
 - Modular firmware: ADXL, SIM800, GPS each tested independently before integration
 - Sensor data logged to spreadsheets for offline ML analysis
 
@@ -68,7 +69,9 @@ iot-crash-detection/
 │   ├── tumbling.xlsx
 │   ├── explosion.xlsx
 │   ├── side_push.xlsx
-│   └── dataset1.xlsx                       # Combined master set
+│   ├── dataset1.xlsx                       # Early 507-row recording (Feb 2024), used by the 3-axis script
+│   ├── combined_events.xlsx                # Per-event recordings concatenated (2,253 rows)
+│   └── op2.xlsx                            # Anomalies output, used by visualize_anomalies.py
 ├── docs/                                   # Reports + IEEE paper draft + poster
 ├── images/                                 # Prototype + circuit photos
 └── results/                                # Plots
@@ -138,14 +141,13 @@ python isolation_forest_3axis.py
 
 ## Results
 
-Per-class anomaly visualisation in `results/`. Hybrid threshold + IF pipeline meaningfully reduced false positives vs threshold-only baseline.
+Anomaly plots are in `results/`. Looking at the recordings, one or more axes spike sharply during abnormal events such as a crash or side impact, and those values were used to set the threshold boundaries in the firmware. No formal accuracy or false-positive comparison was carried out.
 
 ## Documents
 
 - `docs/project_report.pdf` — full project report
 - `docs/ieee_paper_draft.docx` — IEEE paper draft (2024)
 - `docs/poster.pdf` — final presentation poster
-- `docs/proposal.docx` — original proposal
 
 ## Limitations & future work
 
@@ -153,7 +155,7 @@ Per-class anomaly visualisation in `results/`. Hybrid threshold + IF pipeline me
 - IF runs offline; on-device inference (TFLite Micro) would enable real-time ML gating
 - Single SMS recipient — multi-contact + cloud relay needed for production
 - No driver-state inputs (heart rate, dashcam) — fusion would lift recall
-- Move from IF → transformer-based time-series anomaly detection (planned in MSc dissertation extension)
+- Try transformer-based time-series anomaly detection (the area of Nachiket's later MSc dissertation)
 
 ## Authors
 

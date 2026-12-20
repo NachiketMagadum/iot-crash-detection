@@ -1,4 +1,7 @@
 import pandas as pd
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent.parent / 'data'
 from sklearn.ensemble import IsolationForest
 import matplotlib.pyplot as plt
 
@@ -7,7 +10,7 @@ pd.set_option('display.max_columns', None)
 
 
 # Load the dataset from Excel
-df = pd.read_excel('obstacles.xlsx')
+df = pd.read_excel(DATA_DIR / 'obstacles.xlsx')
 
 # Extract the features
 X = df[['x_acceleration']]
@@ -58,5 +61,5 @@ plt.legend()
 # Show the plot
 plt.show()
 
-accuracy = 100*list(data['anomaly_score']).count(-1)/(anomaly_count)
-print("Accuracy of the model:", accuracy)
+print("Anomalies flagged:", anomaly_counter - 1, "of", len(df), "rows")
+

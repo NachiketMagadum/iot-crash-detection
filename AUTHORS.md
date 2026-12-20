@@ -10,7 +10,9 @@ Department of Information Science & Engineering
 | **S Aditya Vardhan** | _add handle_ | Co-developer |
 | **Basavraj R Duganavar** | _add handle_ | Co-developer |
 | **Chinmay Chinchanikar** | _add handle_ | Co-developer |
-| **Nachiket Magadum** | [@NachiketMagadum](https://github.com/NachiketMagadum) | Co-developer · ML pipeline · IEEE paper draft · open-sourcing |
+| **Nachiket Magadum** | [@NachiketMagadum](https://github.com/NachiketMagadum) | Co-developer · maintains this repository |
+
+This was a group project with no fixed individual roles.
 
 ## Faculty guide
 
@@ -18,7 +20,7 @@ Department of Information Science & Engineering
 
 ## Acknowledgements
 
-- **Karnataka State Council for Science and Technology (KSCST)** — 47th Series Student Project Programme funding
+- **Karnataka State Council for Science and Technology (KSCST)** — project proposal submitted to the 47th Series Student Project Programme
 - Department of Information Science & Engineering, KLS GIT — lab access + equipment
 - HOD: Dr. Kiran K. Tangod · Principal: Dr. M. S. Patil
 

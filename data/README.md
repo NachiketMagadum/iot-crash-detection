@@ -11,7 +11,9 @@ Accelerometer logs (x/y/z in m/s²) collected from the ADXL345 over I2C, streame
 | `explosion.xlsx` | Sudden burst | Omnidirectional spike |
 | `obstacles.xlsx` | Obstacles | Potholes / speed bumps (non-crash) |
 | `normal_motion.xlsx` | Baseline | Normal driving |
-| `dataset1.xlsx` | Combined | Master set used by ML scripts |
+| `dataset1.xlsx` | Early recording | 507 rows recorded in Feb 2024, used by `isolation_forest_3axis.py` |
+| `combined_events.xlsx` | Combined | normal motion, obstacles, crash, side push, tumbling and explosion recordings concatenated (2,253 rows) |
+| `op2.xlsx` | Model output | Anomalous rows flagged by Isolation Forest, with `anomaly_number`; used by `visualize_anomalies.py` |
 
 ## Columns
 
@@ -25,8 +27,8 @@ All files share the schema:
 
 ## Collection method
 
-1. ADXL345 + Arduino mounted to a small ESP32-driven test platform
-2. Manually-induced events (drop, push, etc.) on a soft surface
+1. ADXL345 connected to an ESP32 Wi-Fi module, mounted on a remote-controlled bot
+2. The bot was driven through simulated situations (pothole, speed bump, crash, etc.)
 3. Live values streamed to ThingSpeak channel
 4. Exported as `.xlsx` per event class
 

@@ -1,9 +1,12 @@
 import pandas as pd
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent.parent / 'data'
 import matplotlib.pyplot as plt
 from sklearn.ensemble import IsolationForest
 
 # Load the dataset from Excel
-df = pd.read_excel('dataset1.xlsx')
+df = pd.read_excel(DATA_DIR / 'dataset1.xlsx')
 
 # Extract the features
 X = df[['x_acceleration', 'y_acceleration', 'z_acceleration']]
@@ -37,4 +40,4 @@ plt.title('Acceleration Data with Anomalies')
 #plt.legend()
 
 # Show the plot
-plt.show()
+plt.show()

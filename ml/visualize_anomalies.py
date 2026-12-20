@@ -1,9 +1,12 @@
 import pandas as pd
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent.parent / 'data'
 import matplotlib.pyplot as plt
 
 # Step 1: Read the data from the Excel file
 # Replace 'your_file.xlsx' with the path to your Excel file
-df = pd.read_excel('op2.xlsx')
+df = pd.read_excel(DATA_DIR / 'op2.xlsx')
 
 # Step 2: Display the first few rows of the dataframe to understand its structure
 print(df.head())
